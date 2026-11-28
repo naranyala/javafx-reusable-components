@@ -22,6 +22,7 @@ It is documentation, not a framework. The code here is deliberately small, self-
 - [Start here](#start-here)
 - [The 60-second tour](#the-60-second-tour)
 - [Component families at a glance](#component-families-at-a-glance)
+- [More component ideas](#more-component-ideas)
 - [Quick picks](#quick-picks)
 - [Build vs. buy](#build-vs-buy)
 - [Anatomy of a reusable component](#anatomy-of-a-reusable-component)
@@ -185,6 +186,67 @@ The catalog is easier to navigate by **family** than by class name. This is the 
 | **Windows & overlays** | `Stage`, `Popup`, `Dialog`, `Tooltip`, `ContextMenu` | Toast, popover, drawer, coach marks, tray, notification center | ControlsFX, FXTrayIcon, build |
 | **Platform** | Clipboard, drag-and-drop, `FileChooser`, `Screen`, `Robot`, preferences | File drop zone, recent files, global shortcuts, single-instance | Build |
 | **Theming & layout** | CSS, Modena, 10 layout panes | Design tokens, dark mode, density, RTL, responsive breakpoints | AtlantaFX, build |
+
+---
+
+## More component ideas
+
+The catalog focuses on reusable building blocks, not only standalone controls. The ideas below are prompts for product-specific components and useful subvariants that can be easy to overlook. They are inspiration, not claims that every item needs a dedicated library or a custom control; many are compositions of built-ins. Check the linked catalog pages and evaluate current libraries before adopting one.
+
+### Inputs and forms
+
+- **Autocomplete and typeahead:** suggestions from local or remote data, loading/no-match states, keyboard selection, and clearable search.
+- **Multi-select with chips:** selected values displayed as removable tokens, with accessible keyboard navigation and overflow handling.
+- **Masked and locale-aware fields:** phone, postal code, currency, percentage, and numeric inputs that respect locale conventions and validation.
+- **Range sliders:** dual-thumb selection with readable values, keyboard support, and minimum-gap constraints.
+- **File and path pickers:** recent locations, validation, drag-and-drop, and clear display of long paths; wrap native choosers where appropriate.
+- **Color palettes:** swatches, recent colors, opacity, and accessible names in addition to a basic color picker.
+- **Date/time variants:** date and time ranges, month/year selection, duration entry, presets, and timezone-aware display.
+
+### Feedback and application state
+
+- **Inline validation summary:** a form-level list of errors that links or focuses the corresponding fields.
+- **Confirmation patterns:** destructive-action confirmation, typed confirmation for high-impact actions, and non-modal alternatives where suitable.
+- **Cancelable progress:** determinate/indeterminate progress with cancellation, completion, and failure states.
+- **Connectivity status:** offline, reconnecting, and stale-data indicators for applications that depend on remote services.
+- **Undoable notifications:** a notification with a time-bounded undo action, distinct from a passive toast.
+
+### Navigation and commands
+
+- **Breadcrumbs:** hierarchical navigation with overflow behavior for deep paths.
+- **Navigation drawers and nested navigation:** collapsible navigation for dense apps, preserving selection and keyboard behavior.
+- **View history:** back/forward navigation, recently visited views, and state restoration where the app has meaningful navigation history.
+- **Tab variants:** tab overflow menus, close/reorder behavior, detachable tabs, and persistence of selected tabs.
+- **Keyboard help:** shortcut overlays, searchable command/help menus, and discoverable key bindings.
+
+### Data and content views
+
+- **Grouped, pivot, and tree-grid views:** hierarchical or summarized data presentations beyond a flat `TableView`.
+- **Timeline views:** virtualized event/activity timelines and scheduling views, with zoom and range navigation where needed.
+- **Reusable query builders:** filter and sort builders, saved views, and clear/reset affordances.
+- **Bulk-action toolbars:** selection counts, select-all semantics, and actions that adapt to mixed selections.
+- **Image and attachment viewers:** preview, zoom, crop, rotate, download, and file metadata for common attachment workflows.
+- **Rich-text toolbars and markdown preview:** editing actions and synchronized source/preview modes around an editor component.
+- **Media controls:** play/pause, seek, volume, captions, and playback status for audio/video content.
+
+### Visualization
+
+- **Specialized charts:** funnel, histogram, candlestick, and distribution plots when the domain requires them.
+- **Geo visualizations:** maps with markers, layers, selection, and accessible alternatives to map-only information.
+- **Graph/network views:** node and edge exploration, selection, layout, zoom, and navigation for relationship data.
+- **Timeline and Gantt variants:** resource scheduling, dependencies, milestones, and zoomable time ranges.
+
+### Layout, windows, and cross-cutting behavior
+
+- **Adaptive layouts:** responsive breakpoints and compact/expanded arrangements for resizable desktop windows and embedded displays.
+- **Persistent split panes:** remembered divider positions and sensible minimum sizes.
+- **Floating palettes and utility windows:** detachable tools, inspectors, and multi-window workflows with ownership and focus rules.
+- **Window management:** restore size and position, handle multiple monitors, and recover safely when a display configuration changes.
+- **Drag-and-drop affordances:** insertion markers, drop targets, validation feedback, and keyboard-accessible alternatives.
+- **Localization-aware formatting:** reusable date, number, currency, and pluralized-message presentation.
+- **Motion preferences:** transitions that respect reduced-motion settings and still communicate state changes without animation.
+
+For a prioritized build backlog and acceptance criteria, see [`ideas.md`](docs/catalog/ideas.md). For library options and caveats, see [`third-party.md`](docs/catalog/third-party.md).
 
 ---
 
