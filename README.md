@@ -23,6 +23,7 @@ It is documentation, not a framework. The code here is deliberately small, self-
 - [The 60-second tour](#the-60-second-tour)
 - [Component families at a glance](#component-families-at-a-glance)
 - [More component ideas](#more-component-ideas)
+- [Components by abstraction level](#components-by-abstraction-level)
 - [Quick picks](#quick-picks)
 - [Build vs. buy](#build-vs-buy)
 - [Anatomy of a reusable component](#anatomy-of-a-reusable-component)
@@ -247,6 +248,48 @@ The catalog focuses on reusable building blocks, not only standalone controls. T
 - **Motion preferences:** transitions that respect reduced-motion settings and still communicate state changes without animation.
 
 For a prioritized build backlog and acceptance criteria, see [`ideas.md`](docs/catalog/ideas.md). For library options and caveats, see [`third-party.md`](docs/catalog/third-party.md).
+
+---
+
+## Components by abstraction level
+
+A component catalog is easier to apply when it distinguishes **primitives** from **composed features**. Primitives provide one reusable behavior or visual building block. Composed features combine primitives, domain logic, and application state into a workflow. Many useful components sit between these levels; the distinction is a design aid, not a strict taxonomy.
+
+### Low-level primitives
+
+These are small building blocks that can be reused across screens and larger components. Keep their APIs focused and avoid tying them to one product workflow.
+
+- **Overlays and focus:** popovers, anchored tooltips, overlay positioning, focus traps, and focus restoration after dialogs or popups close.
+- **Layout mechanics:** resizable dividers, split-pane handles, draggable/reorderable items, and helpers for persisting layout state.
+- **Selection:** reusable selection models, tri-state selection, range selection, and selection synchronization across views.
+- **Data rendering:** cell editors and renderers, validation decorations, and consistent empty/loading/error cell states.
+- **Keyboard and focus utilities:** focus management, roving tab index, keyboard navigation helpers, and a shortcut registry.
+- **Scrolling and virtualization:** scroll-to-item helpers, virtual-flow utilities, and viewport-aware loading for large content.
+- **System integrations:** clipboard copy/paste adapters and drag-and-drop adapters with clear validation and drop feedback.
+- **Shared state primitives:** loading, empty, error, retry, and status presentations that can be composed into screens.
+
+### High-level composed components
+
+These combine multiple controls and behaviors to deliver a recognizable user task. Prefer composition and configurable slots over one large, inflexible control.
+
+- **Application shell:** coordinated navigation, top bar, workspace, status bar, and window-level commands.
+- **Master-detail and dashboard templates:** reusable page structures for selecting an item, viewing details, and arranging summary panels.
+- **Search-and-results experiences:** query input, filters, sort, result list/table, pagination or incremental loading, and no-results states.
+- **Data browsers:** filterable datasets, saved views, bulk actions, selection summaries, and column configuration.
+- **Multi-step workflows:** wizard steps, progress, validation, back/next behavior, and recovery from interrupted work.
+- **Approval and onboarding flows:** review/confirm actions, coach marks, guided tours, and contextual help.
+- **Import/export workflows:** file selection, field mapping, validation summaries, progress, cancellation, and downloadable error reports.
+- **Authentication and session UI:** sign-in states, expired-session handling, and permission-aware actions. Keep authentication and authorization policy in application services; the UI reflects their state rather than acting as the security boundary.
+- **Chat and activity feeds:** chronological updates, attachments, reactions, grouping, and incremental loading.
+
+### Choosing the right level
+
+- Start with a **primitive** when the behavior repeats across unrelated screens or needs its own focused testing.
+- Build a **composed component** when it represents a complete, repeated user task and has a stable configuration surface.
+- Keep domain-specific policy in services or view models; let UI components present state and report user intent.
+- Avoid both extremes: duplicating the same workflow on every screen, and building a generic framework before real use cases establish the right API.
+
+Several entries above are already mentioned elsewhere in this guide—for example, master-detail, onboarding, drag-and-drop, and loading/empty states. This section groups them by level of composition rather than introducing a separate inventory. See [`ideas.md`](docs/catalog/ideas.md) for prioritization and [`patterns.md`](docs/catalog/patterns.md) for implementation patterns.
 
 ---
 
