@@ -25,6 +25,7 @@ It is documentation, not a framework. The code here is deliberately small, self-
 - [Quick picks](#quick-picks)
 - [Build vs. buy](#build-vs-buy)
 - [Anatomy of a reusable component](#anatomy-of-a-reusable-component)
+- [Component contracts and lifecycle](#component-contracts-and-lifecycle)
 - [Smallest useful component](#smallest-useful-component)
 - [When to promote to a skinnable control](#when-to-promote-to-a-skinnable-control)
 - [Choosing the shape](#choosing-the-shape)
@@ -279,6 +280,99 @@ The five rules that matter most:
 3. **Style class in the constructor.** Callers and CSS need a stable hook.
 4. **State in pseudo-classes.** `:invalid`, `:loading`, `:empty`, `:read-only` — not inline styles.
 5. **Dispose what you create.** Listeners, timelines, executors, and popups.
+
+---
+
+## Component contracts and lifecycle
+
+A reusable component needs a contract for more than its getters and setters. Decide which state is caller-owned, what happens when inputs are invalid, how events are reported, and who owns work that outlives a screen. These decisions prevent subtle surprises when a component is composed into a larger application.
+
+### Design the public API around state
+
+Expose stable state as JavaFX properties when callers may bind to it. Keep implementation nodes private: returning the internal `TextField` or `Label` lets callers bypass validation and makes future skin changes breaking changes. Prefer semantic properties and events over exposing child controls.
+
+```java
+public final class SearchField extends HBox {
+    private final TextField input = new TextField();
+
+    public SearchField() {
+        getStyleClass().add("search-field");
+        input.setOnAction(event -> fireEvent(new ActionEvent(this, this)));
+        getChildren().add(input);
+    }
+
+    public StringProperty queryProperty() { return input.textProperty(); }
+    public String getQuery() { return input.getText(); }
+    public void setQuery(String query) { input.setText(query); }
+}
+```
+
+This sketch forwards the text field's action as an action event from the composite; a complete component should define the event contract explicitly (for example, a dedicated event type or documented action event). Document whether `null` is allowed, whether properties are writable, and when events fire. Do not provide both a property and a second source of truth for the same state.
+
+### Define bounds, ownership, and failure behavior
+
+- **Constrain values at the boundary.** Clamp, reject, or normalize values consistently; document which policy applies. Do not silently change caller input without a clear contract.
+- **Respect bindings.** A bound property is read-only to its owner; avoid calling `set()` on a property that may be bound. Use `isBound()` only when the API explicitly needs to handle both ownership modes.
+- **Keep validation observable.** Expose validity and messages as state; do not make callers scrape CSS classes or labels to discover errors.
+- **Keep failures visible.** Background task exceptions should reach an error callback/property or application-level service, not be swallowed or logged without context.
+- **Make defaults useful.** A freshly constructed component should be safe to display and should not require a sequence of undocumented initialization calls.
+
+### Treat disposal as part of the API
+
+JavaFX has no universal component-disposal hook. A parent removing a node does not automatically stop a `Timeline`, detach listeners registered elsewhere, or cancel a task. If a component owns those resources, give it an explicit lifecycle (for example, `close()` or `dispose()`) and document who calls it. Make disposal idempotent.
+
+```java
+public final class TimedStatus extends StackPane implements AutoCloseable {
+    private final PauseTransition timeout = new PauseTransition(Duration.seconds(4));
+    private boolean closed;
+
+    public TimedStatus() {
+        timeout.setOnFinished(event -> setVisible(false));
+    }
+
+    public void showFor(Duration duration) {
+        if (closed) throw new IllegalStateException("Component is closed");
+        timeout.setDuration(duration);
+        setVisible(true);
+        timeout.playFromStart();
+    }
+
+    @Override public void close() {
+        if (closed) return;
+        closed = true;
+        timeout.stop();
+        timeout.setOnFinished(null);
+    }
+}
+```
+
+This example uses explicit ownership: the owner calls `close()` when the component is permanently retired. Removing a node from a scene is not always equivalent to permanent disposal because some applications detach and later reuse views. If you choose to dispose on detachment, document that behavior and account for reattachment. Avoid relying on `finalize()` or garbage collection for cleanup.
+
+### Guard asynchronous results
+
+For asynchronous components, define cancellation and stale-result behavior. Canceling a `Task` is cooperative; the work must check cancellation where appropriate. A query sequence number is a simple way to prevent an older request from overwriting newer results:
+
+```java
+private long requestVersion;
+private boolean disposed;
+
+private void search(String query) {
+    long version = ++requestVersion;
+    Task<List<Row>> task = new Task<>() {
+        @Override protected List<Row> call() throws Exception {
+            return repository.search(query);
+        }
+    };
+    task.setOnSucceeded(event -> {
+        if (version == requestVersion && !disposed) {
+            rows.setAll(task.getValue());
+        }
+    });
+    executor.execute(task);
+}
+```
+
+Run scene-graph updates on the JavaFX Application Thread, and shut down any executor the component itself created. Prefer an injected/shared executor when task ownership belongs to the application. The surrounding view should cancel or invalidate pending work during disposal.
 
 ---
 
