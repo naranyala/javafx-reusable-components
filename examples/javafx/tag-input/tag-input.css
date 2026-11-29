@@ -1,0 +1,4 @@
+.tag-input { -fx-spacing: 8; -fx-padding: 8; -fx-border-color: -fx-box-border; -fx-border-radius: 4; }
+.tag-chip { -fx-padding: 3 6 3 9; -fx-background-color: -fx-control-inner-background; -fx-background-radius: 999; }
+.tag-chip-remove { -fx-background-color: transparent; -fx-padding: 0 3 0 3; -fx-cursor: hand; }
+.tag-input-chips { -fx-min-height: 4; }

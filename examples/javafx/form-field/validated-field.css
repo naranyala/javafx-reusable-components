@@ -1,0 +1,3 @@
+.validated-field { -fx-spacing: 5; }
+.validated-field .validation-error { -fx-text-fill: #b42318; -fx-font-size: 12px; }
+.validated-field .text-field:invalid { -fx-border-color: #b42318; -fx-border-radius: 3; }

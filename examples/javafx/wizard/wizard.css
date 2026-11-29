@@ -1,0 +1,2 @@
+.wizard-pane { -fx-border-color: -fx-box-border; -fx-border-radius: 4; }
+.wizard-pane > .label { -fx-font-weight: bold; }

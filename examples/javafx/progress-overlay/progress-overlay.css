@@ -1,0 +1,2 @@
+.progress-overlay { -fx-background-color: rgba(0, 0, 0, 0.36); -fx-spacing: 12; -fx-padding: 20; }
+.progress-overlay-message { -fx-text-fill: white; -fx-font-weight: bold; }

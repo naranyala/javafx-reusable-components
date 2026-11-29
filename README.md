@@ -20,6 +20,7 @@ It is documentation, not a framework. The code here is deliberately small, self-
 - [What “reusable” means](#what-reusable-means)
 - [The three layers of reuse](#the-three-layers-of-reuse)
 - [Start here](#start-here)
+- [Code examples](#code-examples)
 - [The 60-second tour](#the-60-second-tour)
 - [Component families at a glance](#component-families-at-a-glance)
 - [More component ideas](#more-component-ideas)
@@ -132,6 +133,26 @@ Build the components that encode *your* product’s interaction model: command p
 | [`docs/catalog/ideas.md`](docs/catalog/ideas.md) | A prioritized backlog of 110+ components worth building, with API sketches and acceptance criteria. |
 | [`docs/catalog/evaluation.md`](docs/catalog/evaluation.md) | A scorecard for choosing a library or deciding to build: license, maintenance, JavaFX compatibility, a11y, performance, packaging. |
 | [`docs/catalog/README.md`](docs/catalog/README.md) | Index, legend, glossary, and the 60-second tour. |
+
+## Code examples
+
+The repository includes copyable JavaFX implementations in [`examples/javafx/`](examples/javafx/). Each example directory contains source code and a short README; examples with visual styling also include CSS. These are standalone samples, not a published library or a shared application project. A JDK/JavaFX baseline and build setup have not yet been established, so compile and adapt them in your own JavaFX project.
+
+| Example | What it demonstrates |
+|---|---|
+| [`search/`](examples/javafx/search/) | Search field with clear button, bindable text, and debounced callback. |
+| [`toast/`](examples/javafx/toast/) | Transient notification overlay with fade animation and cleanup. |
+| [`empty-state/`](examples/javafx/empty-state/) | Empty-state composition with title, message, and optional action. |
+| [`form-field/`](examples/javafx/form-field/) | Text-field validation with inline error feedback and CSS invalid state. |
+| [`progress-overlay/`](examples/javafx/progress-overlay/) | Blocking loading overlay for a content pane. |
+| [`async-search/`](examples/javafx/async-search/) | Debounced background search with cancellation and stale-result protection. |
+| [`dialog-service/`](examples/javafx/dialog-service/) | Owner-aware confirmation and error dialogs using JavaFX `Alert`. |
+| [`keyboard-shortcuts/`](examples/javafx/keyboard-shortcuts/) | Scene-scoped shortcut registration, conflict detection, and cleanup. |
+| [`tag-input/`](examples/javafx/tag-input/) | Tag chips with duplicate prevention and basic keyboard interaction. |
+| [`wizard/`](examples/javafx/wizard/) | Multi-step flow with validation guards, navigation, and progress. |
+| [`autosave/`](examples/javafx/autosave/) | Debounced background saving with status, retry, and disposal. |
+
+See [`TODOS.md`](TODOS.md) for the implementation roadmap and remaining validation work.
 
 ### Reading paths
 
