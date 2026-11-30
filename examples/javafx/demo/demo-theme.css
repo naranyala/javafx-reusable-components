@@ -1,0 +1,11 @@
+.root.demo-dark-theme {
+    -fx-base: #242832;
+    -fx-background: #1b1e25;
+    -fx-control-inner-background: #2c303b;
+    -fx-control-inner-background-alt: #343946;
+    -fx-text-background-color: #f0f1f4;
+    -fx-text-base-color: #f0f1f4;
+    -fx-accent: #7397ff;
+    -fx-focus-color: #7397ff;
+    -fx-faint-focus-color: #7397ff22;
+}

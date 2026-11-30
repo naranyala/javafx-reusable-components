@@ -5,10 +5,10 @@ Plan a progression from isolated components to integrated, production-minded exa
 ## Project-wide decisions and setup
 
 - [ ] Choose and document the baseline JDK and JavaFX versions.
-- [ ] Add a minimal build (Gradle or Maven) with JavaFX controls and a runnable example application.
+- [x] Add a minimal build (Maven) with JavaFX controls and a runnable example application.
 - [ ] Define package naming, resource loading, and consistent CSS design tokens shared by demos.
-- [ ] Add a small test strategy for logic and UI behavior; document any headless CI requirements.
-- [ ] Add a demo launcher/gallery that links to examples without coupling their implementations.
+- [x] Add a small test strategy for logic and UI behavior; document the graphical-display requirement.
+- [x] Add a searchable demo launcher/gallery that links to examples.
 - [ ] Compile and smoke-test all examples on the chosen baseline before calling them complete.
 
 ## Quality bar for every example
@@ -36,32 +36,39 @@ Plan a progression from isolated components to integrated, production-minded exa
 ### Phase 1 — Foundation patterns
 
 - [x] **Async search screen** — `Task`, debounce, cancellation, stale-result protection, and loading/error/empty states (baseline example; further API hardening remains possible).
-- [ ] **Validated form flow** — field-level and form-level validation, submit gating, accessible error reporting, and focus-first-invalid behavior.
+- [x] **Validated form flow** — field-level and form-level validation, submit gating, accessible error reporting, and focus-first-invalid behavior.
 - [x] **Dialog helpers** — owner-aware confirmation/error dialogs (injectable test boundary remains a follow-up).
 - [ ] **Async operation coordinator** — reusable busy/error/success state model with cancellation and deterministic cleanup.
 
 ### Phase 2 — Rich interactions
 
 - [x] **Tag input control** — chip rendering, add/remove, case-insensitive duplicate prevention, and basic keyboard operation (accessibility announcements remain follow-up work).
-- [ ] **Command palette** — shortcut opening, filtering, keyboard selection, command execution, focus restoration, and no-results state.
+- [x] **Command palette** — shortcut opening, filtering, keyboard selection, command execution, focus restoration, and no-results state.
 - [x] **Wizard / stepper** — step validation guard, back/next, cancellation, progress, and retained step nodes (async validation/focus remain follow-ups).
 - [x] **Keyboard shortcut manager** — scene scope, duplicate detection, unregister handles, and cleanup (focus scopes/help hints remain follow-ups).
 - [ ] **Drag-and-drop file target** — accepted file types, hover feedback, validation, multiple files, and keyboard-accessible browse alternative.
 
 ### Phase 3 — Data-heavy application patterns
 
-- [ ] **Paginated/searchable table screen** — sorting, paging, selection, loading/error/empty states, cancellation, and stale-page protection.
+- [x] **Paginated/searchable table screen** — sorting, paging, selection, loading/error/empty states, cancellation, and stale-page protection.
 - [ ] **Virtualized editable list** — correct `updateItem` reset behavior, cell reuse, validation, and listener leak prevention.
 - [x] **Autosave controller** — debounced background save, in-flight edits, status, explicit retry, and disposal (external conflict resolution remains follow-up work).
 - [ ] **Master-detail workspace** — selection state, responsive layout, empty selection, and deep-linkable detail state.
 
 ### Phase 4 — Reusable visual and window patterns
 
-- [ ] **Theme system** — CSS tokens, light/dark themes, runtime switching, persistence, and contrast guidance.
+- [x] **Theme system** — CSS tokens, light/dark themes, runtime switching, persistence, and contrast guidance.
 - [ ] **Notification center** — queued toasts, severity/actions, pause-on-hover, dismissal, and announcement strategy.
 - [ ] **Window/dialog lifecycle** — owner/modality, close confirmation, state persistence, and cleanup of view resources.
 - [ ] **Responsive navigation shell** — sidebar-to-compact navigation, selection routing, keyboard focus, and scene composition.
 - [ ] **Accessible progress system** — determinate/indeterminate states, cancellation, reduced motion, and progress announcements.
+
+### Additional rich gallery examples
+
+- [ ] **Notification center** — queued toasts, severity/actions, pause-on-hover, dismissal, and announcement strategy.
+- [ ] **File drop zone** — drag/drop validation with keyboard-accessible browse fallback.
+- [ ] **Master-detail workspace** — searchable list, selected details, empty selection, responsive layout.
+- [ ] **Async operation panel** — progress, cancellation, success/failure, retry, deterministic cleanup.
 
 ### Phase 5 — End-to-end showcase
 

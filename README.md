@@ -134,9 +134,26 @@ Build the components that encode *your* product’s interaction model: command p
 | [`docs/catalog/evaluation.md`](docs/catalog/evaluation.md) | A scorecard for choosing a library or deciding to build: license, maintenance, JavaFX compatibility, a11y, performance, packaging. |
 | [`docs/catalog/README.md`](docs/catalog/README.md) | Index, legend, glossary, and the 60-second tour. |
 
+## Build, demo launcher, and GUI smoke tests
+
+Run the single-window gallery containing all 15 examples. It has a fuzzy-search field and a ranked demo list on the left; selecting an item opens its interactive preview on the right. Demos are created lazily when selected. Requires a graphical display:
+
+```sh
+./run.sh
+# or: mvn javafx:run
+```
+
+Compile the examples and run the JavaFX smoke test (Java 21, JavaFX 21.0.13):
+
+```sh
+mvn test
+```
+
+`tests/java/ComponentSmokeTest.java` creates controls on the JavaFX Application Thread and checks basic state/behavior. It requires a working graphical display; this is a real JavaFX toolkit test, not a screenshot or pixel-level interaction suite. Dialog behavior is excluded because modal dialogs need an interaction driver. Add richer behavioral tests as component-specific cases.
+
 ## Code examples
 
-The repository includes copyable JavaFX implementations in [`examples/javafx/`](examples/javafx/). Each example directory contains source code and a short README; examples with visual styling also include CSS. These are standalone samples, not a published library or a shared application project. A JDK/JavaFX baseline and build setup have not yet been established, so compile and adapt them in your own JavaFX project.
+The repository includes copyable JavaFX implementations in [`examples/javafx/`](examples/javafx/). Each example directory contains source code and a short README; examples with visual styling also include CSS. These are standalone samples, not a published library. The shared build targets JDK 21 and JavaFX 21.0.13.
 
 | Example | What it demonstrates |
 |---|---|
@@ -151,6 +168,10 @@ The repository includes copyable JavaFX implementations in [`examples/javafx/`](
 | [`tag-input/`](examples/javafx/tag-input/) | Tag chips with duplicate prevention and basic keyboard interaction. |
 | [`wizard/`](examples/javafx/wizard/) | Multi-step flow with validation guards, navigation, and progress. |
 | [`autosave/`](examples/javafx/autosave/) | Debounced background saving with status, retry, and disposal. |
+| [`demo/ValidatedFormDemo.java`](examples/javafx/demo/ValidatedFormDemo.java) | Multi-field validation, submit gating, and first-invalid focus. |
+| [`demo/CommandPaletteDemo.java`](examples/javafx/demo/CommandPaletteDemo.java) | Keyboard-opened command palette with filtering and navigation. |
+| [`demo/PaginatedSearchTableDemo.java`](examples/javafx/demo/PaginatedSearchTableDemo.java) | Async search, paging, sorting, loading, and empty results. |
+| [`demo/ThemeSwitcherDemo.java`](examples/javafx/demo/ThemeSwitcherDemo.java) | Runtime light/dark CSS theme with persisted preference. |
 
 See [`TODOS.md`](TODOS.md) for the implementation roadmap and remaining validation work.
 
